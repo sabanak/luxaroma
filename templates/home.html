@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXAROMA FRAGRANCES</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+       <!-- Include Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<!-- Include Wow.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+ <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    * {
+      font-family: Poppins;
+    }
+
+
+    .navbar {
+      position: fixed;
+      z-index: 1000;
+      width: 100%;
+    }
+    .navbar-toggler-icon span {
+      background-color: green;
+    }
+    .navbar-brand {
+      z-index: 1100;
+      position: relative;
+    }
+<!--    .footer {-->
+<!--      position: absolute;-->
+<!--      bottom: 0;-->
+<!--      width: 100%;-->
+<!--      background-color: rgba(0, 0, 0, 0.5);-->
+<!--      color: #fff;-->
+<!--      padding: 20px 0;-->
+<!--    }-->
+    .carousel-caption {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center; /* Center horizontally */
+      height: 100%;
+    }
+    .carousel-caption h3 {
+      font-family: Poppins;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 48px;
+      letter-spacing: 0em;
+      margin: 0; /* Remove default margin */
+    }
+
+    .carousel-caption p {
+      font-family: Poppins;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 29px;
+      letter-spacing: 0em;
+      margin: 0; /* Remove default margin */
+    }
+    .animated.fadeInLeft {
+  animation-duration: 20s;
+}
+.animated.fadeInRightt {
+  animation-duration: 20s;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-white bg-white d-none d-md-block" style="position:fixed;top:0;">
+  <div class="container">
+    <a class="navbar-brand" href="#"><img src="{% static 'img/log.png' %}" class="img-fluid" style="height:70px;"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <!-- Navbar Links -->
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/" style="color:#242124;font-weight:500;font-size:14px;">Home</a>
+        </li>
+           <li class="nav-item">
+          <a class="nav-link" href="#products" style="color:#242124;font-weight:500;font-size:14px;">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="cart" style="color:#242124;font-weight:500;font-size:14px;">Cart</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#shopm" style="color:#242124;font-weight:500;font-size:14px;">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#aboutm" style="color:#242124;font-weight:500;font-size:14px;">About</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav><br><br><br><br>
+
+
+<!-- Responsive Navbar (Hamburger Menu) -->
+<nav class="navbar navbar-expand-lg navbar-white bg-white d-block d-md-none img-fluid" style="background-color:white;position:fixed;top:0;">
+    <div class="container d-flex align-items-center">
+        <!-- Logo and Text -->
+        <div class="" style="">
+            <a class="navbar-brand mx-1" href="#"><img src="{% static 'img/log.png' %}" style="height:70px;" class="img-fluid"></a>
+        </div>
+
+        <!-- Hamburger Menu -->
+        <!-- Button -->
+        <button class="navbar-toggler" style="color:#90ee90;" type="button" onclick="toggleButton()">
+            <span id="toggle-icon" class="navbar-toggler-icon" style=""></span>
+        </button>
+
+        <!-- Responsive Menu -->
+        <div class="offcanvas-collapse " id="responsiveNavbar" style="background-color: white; position: fixed; left: -300px; top: 0; bottom: 0; width: 250px; transition: left 0.3s ease-in-out;">
+            <br><br><ul class="navbar-nav ml-auto my-4 mx-3" style="text-align:left;height:100vh;">
+                 <li class="nav-item ">
+                    <a class="nav-link "  onclick="closeMenu()" style="text-align:right;color:#242124;font-weight:500;">X</a>
+                </li>
+                <li class="nav-item ">
+                    <a class="nav-link " href="/" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Home</a>
+                </li>
+                <li class="nav-item">
+                   <a class="nav-link" href="#productsm" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="cart-us-link1" href="cart" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Cart</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="about-us-link1" href="#shop" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Shop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="p-us-link1" href="#about" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">About</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div id="content">
+<!-- Carousel -->
+<div id="carouselExampleIndicators" class="carousel slide carousel-fade mt-3" data-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img class="d-none d-md-block w-100 animate__animated animate__fadeInLeft img-fluid" src="{% static 'img/luxaroma.png' %}" alt="First slide">
+            <img class="d-block d-md-none img-fluid  animate__animated animate__fadeInLeft" src="{% static 'img/luxaroma.png' %}" alt="First slide" style="min-height: 550px;">
+            <div class="carousel-caption">
+                <h3 class="text-responsive" style="color:#242124;font-size:22px;">LUXAROMA</h3>
+                <p class="text-responsive" style="color:#242124;font-size:16px;">WORLD OF FRAGRANCES</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% if products %}
+<div class="container d-none d-md-block ">
+    <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;" id="products">Products</div>
+    <div class="row">
+      <div class="col-md-12 mb-4 mt-1" >
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 wow animate__animated animate__fadeInLeft" data-wow-offset="100" >
+              <div class="card-body text-left mt-3">
+                <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.0.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.0.description}} </p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs{{products.0.price}}/-</p>
+                    <form action="{% url 'add_to_cart' products.0.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+              </div>
+            </div>
+            <div class="col-md-6 animate__animated animate__fadeInRight" data-wow-offset="100" >
+              <img src="{% static 'img/rose.png' %}" class="card-img-top" alt="Card Image 1" style="border-radius:0px;">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6  animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <img src="{% static 'img/orange.png' %}" class="card-img-top" alt="Card Image 2" style="border-radius:0px;">
+            </div>
+            <div class="col-md-6 animate__animated animate__fadeInRight" data-wow-offset="100">
+              <div class="card-body text-left mt-3">
+                <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.1.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.1.description}} </p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.1.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.1.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 wow animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <div class="card-body text-left mt-3" >
+               <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.2.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.2.description}}</p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.2.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.2.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>              </div>
+            </div>
+            <div class="col-md-6 wow animate__animated animate__fadeInRight" data-wow-offset="100">
+              <img src="{% static 'img/beauty.png' %}" class="card-img-top" alt="Card Image 3" style="border-radius:0px;">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <img src="{% static 'img/orangew.png' %}" class="card-img-top" alt="Card Image 4" style="border-radius:0px;">
+            </div>
+            <div class="col-md-6 wow animate__animated animate__fadeInRight" data-wow-offset="100">
+              <div class="card-body text-left mt-3">
+               <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.3.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.3.description}}</p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.3.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.3.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container d-block d-md-none mt-4 mb-4">
+                  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;" id="productsm">Products</div>
+    <div class="row">
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100" style="border-radius:0px;">
+                  <img src="{% static 'img/rose.png' %}" class="card-img-top" alt="Card Image 1" style="border-radius:0px;">
+            </div>
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100" >
+                <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
+              <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.0.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.0.description}}</p>
+                 <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.0.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.0.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+                </div>
+                </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <img src="{% static 'img/orange.png' %}" class="card-img-top" alt="Card Image 2" style="border-radius:0px;">
+            </div>
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
+                <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.1.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.1.description}}</p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.1.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.1.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <img src="{% static 'img/beauty.png' %}" class="card-img-top" alt="Card Image 3" style="border-radius:0px;">
+            </div>
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+                <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
+             <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.2.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.2.description}}</p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.2.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.2.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 mb-4">
+        <div class="card border-0">
+          <div class="row">
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <img src="{% static 'img/orangew.png' %}" class="card-img-top" alt="Card Image 4" style="border-radius:0px;">
+            </div>
+            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
+              <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
+            <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.3.name}}</h5>
+                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.3.description}}</p>
+  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.3.price}}/-</p>
+  <form action="{% url 'add_to_cart' products.3.id %}" method="post">
+        {% csrf_token %}
+                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
+                    </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> {% endif %}
+    <div class="d-none d-md-block">
+        <div id="shopm" >
+    <div class="container py-2">
+  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">Shop</div>
+    <div class="container ">
+  <div class="row">
+    <div class="col-md-12 animate__animated animate__fadeInLeft" >
+      <div class="card border-0">
+        <div class="card-body ">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Imaginary Shop</h5>
+          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Please note that <strong>Luxaroma</strong> is an imaginary online shop and does not have a physical presence. It is created solely for development and educational purposes, and no real products or transactions are involved. We encourage you to explore and enjoy the world of perfumes without the intention of making purchases on this platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+    <div id="aboutm" >
+    <div class="container py-2">
+  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">About</div>
+       <div class="container">
+  <div class="row">
+    <div class="col-md-4 animate__animated animate__fadeInLeft">
+      <div class="card border-0">
+        <div class="card-body">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">About Us</h5>
+            <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;"> <strong>Luxaroma</strong> is your premier destination for exploring the world of perfumes online. At <strong>Luxaroma</strong>, we aim to provide a captivating experience while discouraging any commercial usage of our website.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 animate__animated animate__fadeInLeft">
+      <div class="card border-0">
+        <div class="card-body">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Our Mission</h5>
+          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Our mission is to curate a selection of premium perfumes. While we strive to make your journey through scents delightful and convenient, please note that <strong>Luxaroma</strong> is intended solely for personal, non-commercial use.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 animate__animated animate__fadeInLeft">
+      <div class="card border-0">
+        <div class="card-body">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Terms of Use</h5>
+          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">By accessing  our website, you agree to comply with our Terms of Use, which strictly prohibit any commercial activities. We reserve the right to restrict access to users who violate our terms or engage in unauthorized commercial activities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+       </div>
+    </div>
+    </div>
+    </div>
+<div class="d-block d-md-none">
+    <div id="shop" >
+    <div class="container py-2">
+  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">Shop</div>
+    <div class="container-flex " style="border:1px solid #90ee90;">
+  <div class="row">
+    <div class="col-md-12 animate__animated animate__fadeInLeft">
+      <div class="card border-0">
+        <div class="card-body animate__animated animate__bounceInUp">
+          <h5 class="card-title " style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Imaginary Shop</h5>
+          <p class="card-text mt-2" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Please note that <strong>Luxaroma</strong> is an imaginary online shop and does not have a physical presence. It is created solely for development and educational purposes, and no real products or transactions are involved. We encourage you to explore and enjoy the world of perfumes without the intention of making purchases on this platform.</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+    </div>
+    <div id="about" >
+    <div class="container py-5">
+  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">About</div>
+       <div class="container" >
+  <div class="row">
+    <div class="col-md-4 animate__animated animate__fadeInLeft mb-4" style="border:1px solid #90ee90;">
+      <div class="card border-0">
+        <div class="card-body ">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">About Us</h5>
+            <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;"> <strong>Luxaroma</strong> is your premier destination for exploring the world of perfumes online. At <strong>Luxaroma</strong>, we aim to provide a captivating experience while discouraging any commercial usage of our website.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 animate__animated animate__fadeInLeft mb-4" style="border:1px solid #90ee90;">
+      <div class="card border-0">
+        <div class="card-body ">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Our Mission</h5>
+          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Our mission is to curate a selection of premium perfumes. While we strive to make your journey through scents delightful and convenient, please note that <strong>Luxaroma</strong> is intended solely for personal, non-commercial use.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4" style="border:1px solid #90ee90;">
+      <div class="card border-0">
+        <div class="card-body">
+          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Terms of Use</h5>
+          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">By accessing  our website, you agree to comply with our Terms of Use, which strictly prohibit any commercial activities. We reserve the right to restrict access to users who violate our terms or engage in unauthorized commercial activities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+       </div>
+    </div>
+    </div>
+</div>
+<hr class="" style="color: #90ee90;">
+<!-- Footer -->
+ <footer class="footer p-5" style="position:absolute;width:100%;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 style="color:#90ee90;font-weight:900;text-align:center;font-size:18px;">LUXAROMA</h2>
+                </div>
+            </div>
+            <div class="container" >
+    <div class="col-md-12 text-center" style="background-color:#90ee90; height:100px; display:flex; justify-content:center; align-items:center;">
+        <p style="font-size:18px;color:#242124; font-weight:500;font-size:14px;">© 2024 LUXAROMA. All rights reserved.</p>
+    </div>
+</div>
+        </div>
+    </footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+<!-- JavaScript -->
+<script>
+    function toggleButton() {
+        var sidebar = document.getElementById('responsiveNavbar');
+        var toggleIcon = document.getElementById('toggle-icon');
+
+        if (sidebar.style.left === "0px") {
+            sidebar.style.left = "-350px";
+            toggleIcon.classList.remove('bi-x');
+            toggleIcon.classList.add('bi-list');
+        } else {
+            sidebar.style.left = "0px";
+            toggleIcon.classList.remove('bi-list');
+            toggleIcon.classList.add('bi-x');
+        }
+    }
+
+    function closeMenu() {
+</div>        var sidebar = document.getElementById('responsiveNavbar');
+        var toggleIcon = document.getElementById('toggle-icon');
+
+        sidebar.style.left = "-350px";
+        toggleIcon.classList.remove('bi-x');
+        toggleIcon.classList.add('bi-list');
+    }
+</script>
+    <script>
+   new WOW().init();
+</script>
+<script>
+
+</script>
+</div></body>
+</html>
