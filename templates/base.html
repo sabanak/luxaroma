@@ -1,0 +1,108 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Luxaroma{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M15 2C22 11 27 16 27 22a12 10.5 0 0 1-24 0C3 16 8 11 15 2Z' fill='%234b2d6b'/%3E%3Cpath d='M12 16v10h8' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1730;--plum:#4b2d6b;--amber:#c98a3c;--paper:#f6f3f8;--line:#e3dcea;--mute:#665e74;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.65 Figtree,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.15}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:.8rem 1.6rem;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 14px Figtree,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:none;color:var(--ink)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,243,248,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap;gap:.4rem}
+.brand{display:flex;align-items:center;gap:.55rem;font:400 1.5rem Marcellus,serif}.brand svg{width:30px;height:34px}
+.links{display:flex;gap:1.4rem;font-weight:500;font-size:14px}
+main{min-height:70vh}
+footer{margin-top:5rem;padding:3rem 0;background:var(--ink);color:#e9e3f0;text-align:center;font-size:13px}
+footer .brand{justify-content:center;margin-bottom:.6rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.shelf{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 2rem;padding-bottom:.6rem}
+.shelf a{flex:1 0 110px;scroll-snap-align:start}.shelf img{width:80px;height:100px;object-fit:contain;margin:0 auto .4rem}
+h1,h2,h3,.name{overflow-wrap:anywhere}
+@media(max-width:520px){.wrap{width:calc(100% - 2rem)}.brand{font-size:1.3rem}footer{margin-top:3rem;padding:2rem 0}}
+main{animation:enter .6s both}@keyframes enter{from{opacity:0}}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:var(--amber);transition:right .3s}.links a:hover::after{right:0}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;place-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open i:nth-child(2){opacity:0}.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){.burger{display:grid}
+.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);padding:.5rem 8% 1.5rem;box-shadow:0 30px 40px -20px #1d173055;visibility:hidden;opacity:0;transform:translateY(-12px);transition:.3s}
+.links.open{visibility:visible;opacity:1;transform:none}
+.links a{font:400 1.5rem Marcellus,serif;padding:.8rem 0;border-bottom:1px solid var(--line)}}
+.btn{background-image:linear-gradient(120deg,#4b2d6b,#1d1730);box-shadow:0 12px 24px -12px #1d1730aa}.btn.ghost{background-image:none;box-shadow:none}
+footer{background:radial-gradient(ellipse at 50% 0,#3d2a5c,#1d1730 65%)}
+@media(max-width:700px){.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;overflow:visible;font-size:11px}.shelf img{width:100%;max-width:64px;height:80px}}
+.mtop,.mfoot,.links small,.links img{display:none}
+@media(max-width:760px){
+.nav{backdrop-filter:none;background:var(--paper)}
+body.lock{overflow:hidden}
+.links{position:fixed;inset:0;z-index:100;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem;padding:max(14px,env(safe-area-inset-top)) 6% 1.5rem;color:#fff;background:radial-gradient(circle at 90% 8%,#8e3b5c,transparent 45%),radial-gradient(circle at 0 100%,#8a6425,transparent 45%),#171028;box-shadow:none;transform:none;opacity:1;visibility:hidden;clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.links.open{visibility:visible;clip-path:circle(150% at calc(100% - 40px) 34px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.close{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:300 30px/1 Figtree,sans-serif;cursor:pointer;transition:transform .3s}.close:hover{transform:rotate(90deg)}
+.links a{display:flex;flex:0 0 auto;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1rem .7rem 1.4rem;border:1px solid #ffffff22;border-radius:999px;background:#ffffff0d;font:400 clamp(1.6rem,7vw,2.3rem)/1.2 Marcellus,serif;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .4s,background .3s}
+.links.open a{opacity:1;transform:none;transition-delay:calc(var(--d) * 80ms + 250ms)}
+.links a:hover,.links a:active,.links a[aria-current]{background:#ffffff24;border-color:#c98a3c}
+.links a::after{display:none}
+.links small{display:block;font:400 13px Figtree,sans-serif;color:#d8cde8}
+.links img{display:block;width:58px;height:72px;object-fit:contain;filter:drop-shadow(0 8px 8px #0008);transition:transform .4s}.links a:hover img{transform:rotate(12deg) scale(1.15)}
+.mfoot{display:block;margin-top:auto;padding-top:1rem;text-align:center;font-size:13px;color:#d8cde8}
+}
+@media(max-width:760px) and (max-height:560px){.links img{display:none}.links a{font-size:1.3rem;padding-block:.4rem}.mtop{margin:0}}
+{% block css %}{% endblock %}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 30 34"><path d="M15 2C22 11 27 16 27 22a12 10.5 0 0 1-24 0C3 16 8 11 15 2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v10h8" fill="none" stroke="#c98a3c" stroke-width="2.5"/></symbol>
+</svg>
+<header class="nav"><div class="wrap">
+ <a href="/" class="brand"><svg><use href="#mark"/></svg>Luxaroma</a>
+ <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+ <nav class="links" id="menu" aria-label="Main">
+  <div class="mtop"><span class="brand"><svg><use href="#mark"/></svg>Luxaroma</span><button class="close" aria-label="Close menu">&times;</button></div>
+  <a href="/" style="--d:0"><span class="lt">Home<small>A day in eight scents</small></span><img src="{% static 'img/rose-reverie.png' %}" alt=""></a>
+  <a href="/#products" style="--d:1"><span class="lt">Perfumes<small>Shop the collection</small></span><img src="{% static 'img/golden-oud.png' %}" alt=""></a>
+  <a href="/#about" style="--d:2"><span class="lt">About<small>Our little perfume house</small></span><img src="{% static 'img/meadow-whisper.png' %}" alt=""></a>
+  <a href="/cart" style="--d:3"><span class="lt">Cart<small>Pay when it arrives</small></span><img src="{% static 'img/violet-prism.png' %}" alt=""></a>
+  <p class="mfoot">Cash on delivery on every order</p>
+ </nav>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="wrap">
+<nav class="shelf" aria-label="Our perfumes">
+ <a href="/#products"><img src="{% static 'img/rose-reverie.png' %}" alt="" loading="lazy">Rose Reverie</a>
+ <a href="/#products"><img src="{% static 'img/golden-oud.png' %}" alt="" loading="lazy">Golden Oud</a>
+ <a href="/#products"><img src="{% static 'img/violet-prism.png' %}" alt="" loading="lazy">Violet Prism</a>
+ <a href="/#products"><img src="{% static 'img/meadow-whisper.png' %}" alt="" loading="lazy">Meadow Whisper</a>
+ <a href="/#products"><img src="{% static 'img/vanilla-silk.png' %}" alt="" loading="lazy">Vanilla Silk</a>
+ <a href="/#products"><img src="{% static 'img/amber-crown.png' %}" alt="" loading="lazy">Amber Crown</a>
+ <a href="/#products"><img src="{% static 'img/champagne-facet.png' %}" alt="" loading="lazy">Champagne Facet</a>
+ <a href="/#products"><img src="{% static 'img/saffron-dusk.png' %}" alt="" loading="lazy">Saffron Dusk</a>
+</nav>
+ <div class="brand"><svg><use href="#mark"/></svg>Luxaroma</div>
+ <p>Cash on delivery available on every order.</p>
+ <p>&copy;2026 LUXAROMA All rights reserved. Developed by Sabana KK</p>
+</div></footer>
+<script>
+(()=>{const b=document.querySelector('.burger'),m=document.getElementById('menu'),x=m.querySelector('.close');
+const rest=[document.querySelector('main'),document.querySelector('footer')];
+const set=o=>{if(o===m.classList.contains('open'))return;b.classList.toggle('open',o);m.classList.toggle('open',o);document.body.classList.toggle('lock',o);b.setAttribute('aria-expanded',o);rest.forEach(e=>e.inert=o);setTimeout(()=>(o?x:b).focus(),50)};
+b.onclick=()=>set(true);x.onclick=()=>set(false);
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+addEventListener('resize',()=>{if(innerWidth>760)set(false)});
+m.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href').replace(/\/$/,'')===location.pathname.replace(/\/$/,'')+location.hash)a.setAttribute('aria-current','page')});})();
+</script>
+{% block js %}{% endblock %}
+</body>
+</html>
