@@ -1,496 +1,169 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
 {% load static %}
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUXAROMA FRAGRANCES</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
-       <!-- Include Animate.css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+{% block css %}
+body{overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.day{height:640vh;position:relative}
+.sky{position:sticky;top:var(--nav,68px);height:calc(100svh - var(--nav,68px));min-height:480px;overflow:hidden;background:#dceee2;color:#12261e;transition:background-color .7s,color .5s}
+.sun{position:absolute;width:min(62vh,78vw);aspect-ratio:1;border-radius:50%;left:50%;top:50%;margin:calc(min(62vh,78vw)/-2) 0 0 calc(min(62vh,78vw)/-2);background:#ffffff8c;box-shadow:0 0 90px 30px #ffffff55;transition:opacity .7s}
+.sky.night .sun{box-shadow:inset -50px 20px 0 #f6e7c6,0 0 80px #f6e7c655;background:#f6e7c622;opacity:.5}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;padding:0 6%;visibility:hidden}
+.time{font:400 clamp(3rem,8vw,7rem) Marcellus,serif;align-self:start;margin-top:12vh;white-space:nowrap}
+.scene img{height:72%;width:100%;object-fit:contain;align-self:center;min-height:0;filter:drop-shadow(0 30px 24px #0005)}
+.scene{grid-template-rows:100%}.txt{align-self:end;margin-bottom:12vh}
+.txt h2{font-size:clamp(2.2rem,4.4vw,4rem)}.txt p{margin:.6rem 0 1.2rem}
+.txt .btn{background:currentColor;border:0}.txt .btn{background:#fff;color:#1d1730}
+.hours{position:absolute;right:1.4%;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:12px}
+.hours button{width:22px;height:3px;border:0;background:currentColor;opacity:.3;cursor:pointer}.hours button.on{opacity:1}
+.hint{position:absolute;bottom:14px;width:100%;text-align:center;font-size:13px}
+.sec{padding-top:5rem}.sec>.wrap>h2{font-size:clamp(2rem,4vw,3rem)}.sub{color:var(--mute);margin:.4rem 0 1.6rem}
+.rail,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.rail{width:min(1120px,92%);margin:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:999px 999px 20px 20px;padding:2rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;text-align:center}
+.card img{width:100%;aspect-ratio:4/5;object-fit:contain}.card h3{font-size:1.45rem}.card p{font-size:14px;color:var(--mute);flex:1}.card b{font-size:1.2rem;color:var(--plum)}.card .btn{width:100%}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;font-size:14px;color:var(--mute)}
+.box h3{font-size:1.3rem;color:var(--ink);margin-bottom:.4rem}.box b{display:block;color:var(--plum);margin-top:.6rem}
+details{border-bottom:1px solid var(--line);padding:1rem 0;max-width:780px}summary{cursor:pointer;font:400 1.15rem Marcellus,serif}details p{color:var(--mute);font-size:14px;margin-top:.5rem}
+@supports (animation-timeline:view()){.card,.box{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes up{from{opacity:0;translate:0 60px;scale:.92}}
+@media(max-width:900px){.scene{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;padding:1rem 8% 2.5rem}.time{margin:0;font-size:2.6rem}.scene img{height:100%}.txt{margin:0}.txt h2{font-size:2rem}.sec{padding-top:3rem}}
+.sky::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#ffffff22,transparent 45%,#00000030)}
+.scene,.hours,.hint{z-index:1}
+.scene::before{content:attr(data-name);position:absolute;left:50%;bottom:-.15em;translate:-50% 0;font:400 clamp(5rem,20vw,18rem)/1 Marcellus,serif;opacity:.08;white-space:nowrap;z-index:-1}
+.scene img{filter:drop-shadow(0 34px 22px #0006) saturate(1.08)}
+.txt .btn{background:#fff;color:#1d1730}
+.sec>.wrap>h2,.sec .sub{text-align:center;margin-inline:auto}
+.sec>.wrap>h2::after{content:"";display:block;width:70px;height:2px;margin:.8rem auto;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
+.card{background:linear-gradient(180deg,#efe7f7,#fff 55%);box-shadow:0 30px 40px -30px #1d173066;transition:translate .35s,box-shadow .35s}
+.card:hover{translate:0 -8px;box-shadow:0 40px 46px -28px #4b2d6b88}.card img{filter:drop-shadow(0 20px 14px #1d173044)}
+.box{border-top:3px solid var(--amber)}
+@media(max-width:480px){.rail{grid-template-columns:1fr 1fr;gap:.7rem}.card{padding:1.2rem .7rem .8rem}.card h3{font-size:1.05rem}.card p{display:none}.card b{font-size:1rem}.card .btn{padding:.6rem .4rem;font-size:12px}.grid{grid-template-columns:1fr}.hours{right:6px}.hours button{width:14px}}
+@media(max-height:520px) and (orientation:landscape){.day .sky{min-height:0}.scene{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);text-align:left;padding:.5rem 8% 1.5rem}.scene .time{grid-column:2;grid-row:1;margin:0;font-size:2rem}.scene img{grid-column:1;grid-row:1/3;height:100%}.scene .txt{grid-column:2;grid-row:2;align-self:center}.txt h2{font-size:1.6rem}.hint{display:none}}
+{% endblock %}
 
-<!-- Include Wow.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
- <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    * {
-      font-family: Poppins;
-    }
-
-
-    .navbar {
-      position: fixed;
-      z-index: 1000;
-      width: 100%;
-    }
-    .navbar-toggler-icon span {
-      background-color: green;
-    }
-    .navbar-brand {
-      z-index: 1100;
-      position: relative;
-    }
-<!--    .footer {-->
-<!--      position: absolute;-->
-<!--      bottom: 0;-->
-<!--      width: 100%;-->
-<!--      background-color: rgba(0, 0, 0, 0.5);-->
-<!--      color: #fff;-->
-<!--      padding: 20px 0;-->
-<!--    }-->
-    .carousel-caption {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center; /* Center horizontally */
-      height: 100%;
-    }
-    .carousel-caption h3 {
-      font-family: Poppins;
-      font-size: 30px;
-      font-weight: 900;
-      line-height: 48px;
-      letter-spacing: 0em;
-      margin: 0; /* Remove default margin */
-    }
-
-    .carousel-caption p {
-      font-family: Poppins;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 29px;
-      letter-spacing: 0em;
-      margin: 0; /* Remove default margin */
-    }
-    .animated.fadeInLeft {
-  animation-duration: 20s;
-}
-.animated.fadeInRightt {
-  animation-duration: 20s;
-}
-
-  </style>
-</head>
-<body>
-
-<!-- Navigation -->
-<nav class="navbar navbar-expand-lg navbar-white bg-white d-none d-md-block" style="position:fixed;top:0;">
-  <div class="container">
-    <a class="navbar-brand" href="#"><img src="{% static 'img/log.png' %}" class="img-fluid" style="height:70px;"></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <!-- Navbar Links -->
-
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/" style="color:#242124;font-weight:500;font-size:14px;">Home</a>
-        </li>
-           <li class="nav-item">
-          <a class="nav-link" href="#products" style="color:#242124;font-weight:500;font-size:14px;">Products</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="cart" style="color:#242124;font-weight:500;font-size:14px;">Cart</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#shopm" style="color:#242124;font-weight:500;font-size:14px;">Shop</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#aboutm" style="color:#242124;font-weight:500;font-size:14px;">About</a>
-        </li>
-      </ul>
-
-    </div>
+{% block content %}
+<section class="day" id="day">
+ <h1 class="sr">Luxaroma: a day in eight scents</h1>
+ <div class="sky" id="sky">
+  <div class="sun" id="sun"></div>
+  <div class="scene" data-name="Meadow" data-sky="#dceee2" data-fg="#12261e">
+   <p class="time">6 am</p>
+   <img src="{% static 'img/meadow-whisper.png' %}" alt="Meadow Whisper">
+   <div class="txt"><h2>Meadow Whisper</h2><p>Green leaves, lily and fresh air</p><a href="#products" class="btn">Shop perfumes</a></div>
   </div>
-</nav><br><br><br><br>
+  <div class="scene" data-name="Champagne" data-sky="#f7e8d8" data-fg="#2b1a12">
+   <p class="time">9 am</p>
+   <img src="{% static 'img/champagne-facet.png' %}" alt="Champagne Facet">
+   <div class="txt"><h2>Champagne Facet</h2><p>Bergamot, pear and white musk</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="scene" data-name="Rose" data-sky="#f4cdd6" data-fg="#3a1022">
+   <p class="time">11 am</p>
+   <img src="{% static 'img/rose-reverie.png' %}" alt="Rose Reverie">
+   <div class="txt"><h2>Rose Reverie</h2><p>Rose, peony and soft musk</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="scene" data-name="Violet" data-sky="#cfc4f2" data-fg="#1d1440">
+   <p class="time">1 pm</p>
+   <img src="{% static 'img/violet-prism.png' %}" alt="Violet Prism">
+   <div class="txt"><h2>Violet Prism</h2><p>Violet, iris and powdery musk</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="scene" data-name="Vanilla" data-sky="#f3d99a" data-fg="#2e1f06">
+   <p class="time">3 pm</p>
+   <img src="{% static 'img/vanilla-silk.png' %}" alt="Vanilla Silk">
+   <div class="txt"><h2>Vanilla Silk</h2><p>Vanilla, jasmine and sandalwood</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="scene" data-name="Amber" data-sky="#a94a1c" data-fg="#ffffff">
+   <p class="time">6 pm</p>
+   <img src="{% static 'img/amber-crown.png' %}" alt="Amber Crown">
+   <div class="txt"><h2>Amber Crown</h2><p>Amber, peach and rose</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="scene" data-name="Saffron" data-sky="#5e1f16" data-fg="#ffe9dc">
+   <p class="time">8 pm</p>
+   <img src="{% static 'img/saffron-dusk.png' %}" alt="Saffron Dusk">
+   <div class="txt"><h2>Saffron Dusk</h2><p>Saffron, patchouli and vanilla</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="scene" data-name="Golden" data-sky="#120d24" data-fg="#f6e7c6">
+   <p class="time">11 pm</p>
+   <img src="{% static 'img/golden-oud.png' %}" alt="Golden Oud">
+   <div class="txt"><h2>Golden Oud</h2><p>Oud, amber and warm spice</p><a href="#products" class="btn">Shop perfumes</a></div>
+  </div>
+  <div class="hours"><button aria-label="6 am, Meadow Whisper"></button><button aria-label="9 am, Champagne Facet"></button><button aria-label="11 am, Rose Reverie"></button><button aria-label="1 pm, Violet Prism"></button><button aria-label="3 pm, Vanilla Silk"></button><button aria-label="6 pm, Amber Crown"></button><button aria-label="8 pm, Saffron Dusk"></button><button aria-label="11 pm, Golden Oud"></button></div>
+  <p class="hint" id="hint">Scroll to spend a day in eight scents</p>
+ </div>
+</section>
 
-
-<!-- Responsive Navbar (Hamburger Menu) -->
-<nav class="navbar navbar-expand-lg navbar-white bg-white d-block d-md-none img-fluid" style="background-color:white;position:fixed;top:0;">
-    <div class="container d-flex align-items-center">
-        <!-- Logo and Text -->
-        <div class="" style="">
-            <a class="navbar-brand mx-1" href="#"><img src="{% static 'img/log.png' %}" style="height:70px;" class="img-fluid"></a>
-        </div>
-
-        <!-- Hamburger Menu -->
-        <!-- Button -->
-        <button class="navbar-toggler" style="color:#90ee90;" type="button" onclick="toggleButton()">
-            <span id="toggle-icon" class="navbar-toggler-icon" style=""></span>
-        </button>
-
-        <!-- Responsive Menu -->
-        <div class="offcanvas-collapse " id="responsiveNavbar" style="background-color: white; position: fixed; left: -300px; top: 0; bottom: 0; width: 250px; transition: left 0.3s ease-in-out;">
-            <br><br><ul class="navbar-nav ml-auto my-4 mx-3" style="text-align:left;height:100vh;">
-                 <li class="nav-item ">
-                    <a class="nav-link "  onclick="closeMenu()" style="text-align:right;color:#242124;font-weight:500;">X</a>
-                </li>
-                <li class="nav-item ">
-                    <a class="nav-link " href="/" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Home</a>
-                </li>
-                <li class="nav-item">
-                   <a class="nav-link" href="#productsm" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Products</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="cart-us-link1" href="cart" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Cart</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="about-us-link1" href="#shop" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">Shop</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="p-us-link1" href="#about" onclick="closeMenu()" style="color:#242124;font-weight:500;font-size:14px;">About</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-<div id="content">
-<!-- Carousel -->
-<div id="carouselExampleIndicators" class="carousel slide carousel-fade mt-3" data-ride="carousel">
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-            <img class="d-none d-md-block w-100 animate__animated animate__fadeInLeft img-fluid" src="{% static 'img/luxaroma.png' %}" alt="First slide">
-            <img class="d-block d-md-none img-fluid  animate__animated animate__fadeInLeft" src="{% static 'img/luxaroma.png' %}" alt="First slide" style="min-height: 550px;">
-            <div class="carousel-caption">
-                <h3 class="text-responsive" style="color:#242124;font-size:22px;">LUXAROMA</h3>
-                <p class="text-responsive" style="color:#242124;font-size:16px;">WORLD OF FRAGRANCES</p>
-            </div>
-        </div>
-    </div>
-</div>
 {% if products %}
-<div class="container d-none d-md-block ">
-    <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;" id="products">Products</div>
-    <div class="row">
-      <div class="col-md-12 mb-4 mt-1" >
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 wow animate__animated animate__fadeInLeft" data-wow-offset="100" >
-              <div class="card-body text-left mt-3">
-                <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.0.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.0.description}} </p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs{{products.0.price}}/-</p>
-                    <form action="{% url 'add_to_cart' products.0.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-              </div>
-            </div>
-            <div class="col-md-6 animate__animated animate__fadeInRight" data-wow-offset="100" >
-              <img src="{% static 'img/rose.png' %}" class="card-img-top" alt="Card Image 1" style="border-radius:0px;">
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6  animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <img src="{% static 'img/orange.png' %}" class="card-img-top" alt="Card Image 2" style="border-radius:0px;">
-            </div>
-            <div class="col-md-6 animate__animated animate__fadeInRight" data-wow-offset="100">
-              <div class="card-body text-left mt-3">
-                <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.1.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.1.description}} </p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.1.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.1.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 wow animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <div class="card-body text-left mt-3" >
-               <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.2.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.2.description}}</p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.2.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.2.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>              </div>
-            </div>
-            <div class="col-md-6 wow animate__animated animate__fadeInRight" data-wow-offset="100">
-              <img src="{% static 'img/beauty.png' %}" class="card-img-top" alt="Card Image 3" style="border-radius:0px;">
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <img src="{% static 'img/orangew.png' %}" class="card-img-top" alt="Card Image 4" style="border-radius:0px;">
-            </div>
-            <div class="col-md-6 wow animate__animated animate__fadeInRight" data-wow-offset="100">
-              <div class="card-body text-left mt-3">
-               <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.3.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">{{products.3.description}}</p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.3.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.3.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="sec" id="products">
+ <div class="wrap"><h2>The collection</h2><p class="sub">All eight, ready for your cart.</p></div>
+ <div class="rail" id="rail">
+  {% for p in products %}{% with f=p.name|slugify %}
+  <article class="card">
+   <img src="{% static 'img/'|add:f|add:'.png' %}" alt="{{ p.name }}" loading="lazy">
+   <h3>{{ p.name }}</h3><p>{{ p.description }}</p><b>Rs {{ p.price }}/-</b>
+   <form action="{% url 'add_to_cart' p.id %}" method="post">{% csrf_token %}<button class="btn">Add to cart</button></form>
+  </article>
+  {% endwith %}{% endfor %}
+ </div>
+</section>
+{% endif %}
 
-  <div class="container d-block d-md-none mt-4 mb-4">
-                  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;" id="productsm">Products</div>
-    <div class="row">
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100" style="border-radius:0px;">
-                  <img src="{% static 'img/rose.png' %}" class="card-img-top" alt="Card Image 1" style="border-radius:0px;">
-            </div>
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100" >
-                <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
-              <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.0.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.0.description}}</p>
-                 <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.0.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.0.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-                </div>
-                </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <img src="{% static 'img/orange.png' %}" class="card-img-top" alt="Card Image 2" style="border-radius:0px;">
-            </div>
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
-                <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.1.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.1.description}}</p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.1.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.1.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <img src="{% static 'img/beauty.png' %}" class="card-img-top" alt="Card Image 3" style="border-radius:0px;">
-            </div>
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-                <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
-             <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.2.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.2.description}}</p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.2.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.2.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-                </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-12 mb-4">
-        <div class="card border-0">
-          <div class="row">
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <img src="{% static 'img/orangew.png' %}" class="card-img-top" alt="Card Image 4" style="border-radius:0px;">
-            </div>
-            <div class="col-md-6 animate__animated animate__fadeInLeft" data-wow-offset="100">
-              <div class="card-body text-left mt-3" style="border:1px solid #90ee90;">
-            <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">{{products.3.name}}</h5>
-                <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: left;color:#242124;">{{products.3.description}}</p>
-  <p class="card-price" style="font-family: poppins;font-size: 14px;font-weight: 600;line-height: 26px;letter-spacing: 0em;color:#242124;">Rs {{products.3.price}}/-</p>
-  <form action="{% url 'add_to_cart' products.3.id %}" method="post">
-        {% csrf_token %}
-                        <button class="btn btn-primary" style="background-color:#90ee90;border:1px solid #90ee90;color:#242124;font-size:14px;font-weight:900;">Add to Cart</button>
-                    </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div> {% endif %}
-    <div class="d-none d-md-block">
-        <div id="shopm" >
-    <div class="container py-2">
-  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">Shop</div>
-    <div class="container ">
-  <div class="row">
-    <div class="col-md-12 animate__animated animate__fadeInLeft" >
-      <div class="card border-0">
-        <div class="card-body ">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Imaginary Shop</h5>
-          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Please note that <strong>Luxaroma</strong> is an imaginary online shop and does not have a physical presence. It is created solely for development and educational purposes, and no real products or transactions are involved. We encourage you to explore and enjoy the world of perfumes without the intention of making purchases on this platform.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div></div></div>
-    <div id="aboutm" >
-    <div class="container py-2">
-  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">About</div>
-       <div class="container">
-  <div class="row">
-    <div class="col-md-4 animate__animated animate__fadeInLeft">
-      <div class="card border-0">
-        <div class="card-body">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">About Us</h5>
-            <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;"> <strong>Luxaroma</strong> is your premier destination for exploring the world of perfumes online. At <strong>Luxaroma</strong>, we aim to provide a captivating experience while discouraging any commercial usage of our website.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 animate__animated animate__fadeInLeft">
-      <div class="card border-0">
-        <div class="card-body">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Our Mission</h5>
-          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Our mission is to curate a selection of premium perfumes. While we strive to make your journey through scents delightful and convenient, please note that <strong>Luxaroma</strong> is intended solely for personal, non-commercial use.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 animate__animated animate__fadeInLeft">
-      <div class="card border-0">
-        <div class="card-body">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Terms of Use</h5>
-          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">By accessing  our website, you agree to comply with our Terms of Use, which strictly prohibit any commercial activities. We reserve the right to restrict access to users who violate our terms or engage in unauthorized commercial activities.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-       </div>
-    </div>
-    </div>
-    </div>
-<div class="d-block d-md-none">
-    <div id="shop" >
-    <div class="container py-2">
-  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">Shop</div>
-    <div class="container-flex " style="border:1px solid #90ee90;">
-  <div class="row">
-    <div class="col-md-12 animate__animated animate__fadeInLeft">
-      <div class="card border-0">
-        <div class="card-body animate__animated animate__bounceInUp">
-          <h5 class="card-title " style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Imaginary Shop</h5>
-          <p class="card-text mt-2" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Please note that <strong>Luxaroma</strong> is an imaginary online shop and does not have a physical presence. It is created solely for development and educational purposes, and no real products or transactions are involved. We encourage you to explore and enjoy the world of perfumes without the intention of making purchases on this platform.</p>
+<section class="sec" id="families"><div class="wrap">
+ <h2>Four scent families</h2><p class="sub">Pick the family that matches how you like to feel.</p>
+ <div class="grid">
+  <div class="box"><h3>Floral</h3>Rose, jasmine, peony, violet. For spring days and weddings.<b>Rose Reverie, Violet Prism</b></div>
+  <div class="box"><h3>Fresh</h3>Bergamot, pear, green leaves. For mornings, heat and the office.<b>Meadow Whisper, Champagne Facet</b></div>
+  <div class="box"><h3>Warm</h3>Vanilla, sandalwood, amber. For cooler days and quiet style.<b>Vanilla Silk, Amber Crown</b></div>
+  <div class="box"><h3>Oriental</h3>Oud, saffron, spice, patchouli. For nights out and festivals.<b>Golden Oud, Saffron Dusk</b></div>
+ </div>
+</div></section>
 
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-    </div>
-    </div>
-    <div id="about" >
-    <div class="container py-5">
-  <div class="text-center mb-4" style="height:38px;background-color:#90ee90;font-family: poppins;font-size: 22px;font-weight: 800;line-height: 1.6;letter-spacing: 0em;color:#242124;">About</div>
-       <div class="container" >
-  <div class="row">
-    <div class="col-md-4 animate__animated animate__fadeInLeft mb-4" style="border:1px solid #90ee90;">
-      <div class="card border-0">
-        <div class="card-body ">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">About Us</h5>
-            <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;"> <strong>Luxaroma</strong> is your premier destination for exploring the world of perfumes online. At <strong>Luxaroma</strong>, we aim to provide a captivating experience while discouraging any commercial usage of our website.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 animate__animated animate__fadeInLeft mb-4" style="border:1px solid #90ee90;">
-      <div class="card border-0">
-        <div class="card-body ">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Our Mission</h5>
-          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">Our mission is to curate a selection of premium perfumes. While we strive to make your journey through scents delightful and convenient, please note that <strong>Luxaroma</strong> is intended solely for personal, non-commercial use.</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4 mb-4" style="border:1px solid #90ee90;">
-      <div class="card border-0">
-        <div class="card-body">
-          <h5 class="card-title" style="font-family: poppins;font-size: 18px;font-weight: 800;line-height: 29px;letter-spacing: 0em;color:#242124;">Terms of Use</h5>
-          <p class="card-text" style="font-family: poppins;font-size: 14px;font-weight: 400;line-height: 26px;letter-spacing: 0em;text-align: justified;color:#242124;">By accessing  our website, you agree to comply with our Terms of Use, which strictly prohibit any commercial activities. We reserve the right to restrict access to users who violate our terms or engage in unauthorized commercial activities.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-       </div>
-    </div>
-    </div>
-</div>
-<hr class="" style="color: #90ee90;">
-<!-- Footer -->
- <footer class="footer p-5" style="position:absolute;width:100%;">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h2 style="color:#90ee90;font-weight:900;text-align:center;font-size:18px;">LUXAROMA</h2>
-                </div>
-            </div>
-            <div class="container" >
-    <div class="col-md-12 text-center" style="background-color:#90ee90; height:100px; display:flex; justify-content:center; align-items:center;">
-        <p style="font-size:18px;color:#242124; font-weight:500;font-size:14px;">© 2024 LUXAROMA. All rights reserved.</p>
-    </div>
-</div>
-        </div>
-    </footer>
+<section class="sec"><div class="wrap">
+ <h2>How a perfume unfolds</h2><p class="sub">A fragrance changes on your skin over several hours.</p>
+ <div class="grid">
+  <div class="box"><h3>Top notes</h3>The first 15 minutes: light and fresh, such as bergamot, lemon and pink pepper.</div>
+  <div class="box"><h3>Heart notes</h3>30 minutes to 3 hours: the character, such as rose, jasmine and lavender.</div>
+  <div class="box"><h3>Base notes</h3>3 hours and beyond: deep and lasting, such as sandalwood, amber and musk.</div>
+  <div class="box"><h3>Make it last</h3>Moisturise first, spray on pulse points, don’t rub your wrists, and store bottles cool and dark.</div>
+ </div>
+</div></section>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
-<!-- JavaScript -->
+<section class="sec" id="faq"><div class="wrap">
+ <h2>Questions, answered</h2>
+ <details><summary>How does cash on delivery work?</summary><p>You don’t pay online. Place the order and pay the delivery person when it arrives.</p></details>
+ <details><summary>What do I need to place an order?</summary><p>Your address, city, state, a 6-digit pincode and a 10-digit phone number.</p></details>
+ <details><summary>Can I change my order before checkout?</summary><p>Yes. In the cart you can change quantities and remove items.</p></details>
+ <details><summary>How long does a perfume last on skin?</summary><p>Fresh scents fade within a few hours, while warm and oriental scents can last most of the day.</p></details>
+ <details><summary>Is Luxaroma a real shop?</summary><p>No. It is an imaginary shop for development and learning, so no real products or transactions are involved.</p></details>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap">
+ <h2>About Luxaroma</h2><p class="sub">A place to explore the world of perfumes online.</p>
+ <div class="grid">
+  <div class="box"><h3>About us</h3>Luxaroma is a destination for exploring perfumes online, built for personal, non-commercial use.</div>
+  <div class="box"><h3>Our mission</h3>To curate a selection of perfumes and make the journey through scents delightful and convenient.</div>
+  <div class="box"><h3>Terms of use</h3>By using this site you agree not to engage in commercial activity. We may restrict access for users who do.</div>
+ </div>
+</div></section>
+<div class="elfsight-app-68acae8f-baa7-4f42-ad5a-548d2a13fe0a" data-elfsight-app-lazy></div>
+{% endblock %}
+
+{% block js %}
+<script src="https://elfsightcdn.com/platform.js" async></script>
 <script>
-    function toggleButton() {
-        var sidebar = document.getElementById('responsiveNavbar');
-        var toggleIcon = document.getElementById('toggle-icon');
-
-        if (sidebar.style.left === "0px") {
-            sidebar.style.left = "-350px";
-            toggleIcon.classList.remove('bi-x');
-            toggleIcon.classList.add('bi-list');
-        } else {
-            sidebar.style.left = "0px";
-            toggleIcon.classList.remove('bi-list');
-            toggleIcon.classList.add('bi-x');
-        }
-    }
-
-    function closeMenu() {
-</div>        var sidebar = document.getElementById('responsiveNavbar');
-        var toggleIcon = document.getElementById('toggle-icon');
-
-        sidebar.style.left = "-350px";
-        toggleIcon.classList.remove('bi-x');
-        toggleIcon.classList.add('bi-list');
-    }
+(()=>{
+const day=document.getElementById('day'),sky=document.getElementById('sky'),sun=document.getElementById('sun'),hint=document.getElementById('hint');
+const sc=[...sky.querySelectorAll('.scene')],hr=[...sky.querySelectorAll('.hours button')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,n=sc.length;
+let nav=68;
+const paint=()=>{
+ const run=day.offsetHeight-sky.offsetHeight,t=Math.max(0,Math.min(1,(nav-day.getBoundingClientRect().top)/run)),pos=t*(n-1),i=Math.round(pos);
+ sc.forEach((el,k)=>{const d=k-pos,a=Math.max(0,1-Math.abs(d)*1.7);el.style.opacity=a;el.style.visibility=a?'visible':'hidden';
+  if(!calm)el.querySelector('img').style.transform=`translateY(${d*55}%) rotate(${d*28}deg) scale(${1-Math.min(Math.abs(d),1)*.3})`});
+ sky.style.backgroundColor=sc[i].dataset.sky;sky.style.color=sc[i].dataset.fg;sky.classList.toggle('night',i>5);
+ if(!calm)sun.style.transform=`translate(${(t-.5)*55}vw,${(Math.pow(t-.5,2)*4-.5)*30}vh)`;
+ hr.forEach((b,k)=>b.classList.toggle('on',k===i));hint.style.opacity=t<.03?1:0;
+};
+hr.forEach((b,k)=>b.onclick=()=>scrollTo({top:day.offsetTop+(day.offsetHeight-sky.offsetHeight)*k/(n-1),behavior:calm?'auto':'smooth'}));
+const size=()=>{nav=document.querySelector('.nav').offsetHeight;document.documentElement.style.setProperty('--nav',nav+'px');paint()};
+addEventListener('scroll',paint,{passive:true});addEventListener('resize',size);size();
+})();
 </script>
-    <script>
-   new WOW().init();
-</script>
-<script>
-
-</script>
-</div></body>
-</html>
+{% endblock %}
